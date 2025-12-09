@@ -12,6 +12,17 @@ const dateFormate = "20060102"
 
 // Создаем обработчик
 func nextDateHandler(w http.ResponseWriter, r *http.Request) {
+	// Разрешаем только GET или POST
+	if r.Method != http.MethodGet && r.Method != http.MethodPost {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	// Парсим форму (для POST)
+	if err := r.ParseForm(); err != nil {
+		http.Error(w, "failed to parse form", http.StatusBadRequest)
+		return
+	}
 	nowStr := r.FormValue("now")
 	dateStr := r.FormValue("date")
 	repeat := r.FormValue("repeat")
@@ -21,7 +32,7 @@ func nextDateHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	//Если now не указан - берем сегодня
+	// Если now не указан-берем сегодня
 	var now time.Time
 	var err error
 	if nowStr == "" {

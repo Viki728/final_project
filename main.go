@@ -1,9 +1,10 @@
 package main
 
 import (
+	"log"
+
 	"final_project/pkg/db"
 	"final_project/pkg/server"
-	"log"
 )
 
 func main() {
@@ -12,6 +13,6 @@ func main() {
 	}
 	defer db.DB.Close()
 
-	//Запускаем сервер
+	// Запускаем сервер
 	server.Start()
 }
